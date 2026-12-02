@@ -125,6 +125,18 @@ main {
   font-size: 14px;
 }
 
+.nav-logout {
+  margin: 0;
+}
+
+.nav-logout button {
+  min-height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+}
+
 .main-nav a {
   white-space: nowrap;
   text-decoration: none;

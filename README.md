@@ -66,3 +66,14 @@ Aplikácia je určená pre bežných poslucháčov aj nadšencov, ktorí si chc�
 * Interaktívny prehrávač hudby.
 * Pridávanie hodnotení a filtrovanie bez opätovného načítania stránky.
 * Pokročilá klientska validácia formulárov.
+
+## Prihlasovacie účty na testovanie
+
+Katalóg skladieb a albumov je verejne dostupný. Prihlásený používateľ môže vytvárať skladby a albumy a upravovať alebo mazať iba vlastné záznamy. Správca môže upravovať a mazať všetky záznamy a vstúpiť do administračnej časti. Nové registrácie získajú rolu používateľa.
+
+| Rola | Prihlasovacie meno | Heslo |
+|---|---|---|
+| Správca | `admin` | `admin123` |
+| Používateľ | `user` | `user123` |
+
+Testovacie e-maily sú `admin@example.test` a `user@example.test`. Heslá sú v databáze uložené ako bcrypt hashe.

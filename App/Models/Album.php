@@ -15,6 +15,7 @@ class Album extends Model
     ];
 
     public ?int $id = null;
+    public ?int $user_id = null;
     public string $title = '';
     public string $artist = '';
     public ?int $release_year = null;

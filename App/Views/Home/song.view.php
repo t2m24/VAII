@@ -2,6 +2,11 @@
 
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \App\Models\Song $song */
+/** @var \Framework\Auth\AppUser $user */
+$identity = $user->getIdentity();
+$canManage = $identity instanceof \App\Models\User
+    && ($identity->getRole() === 'admin'
+        || ($song->user_id !== null && (int)$song->user_id === (int)$identity->id));
 ?>
 <?php $album = $song->getAlbum(); ?>
 <section class="song-overview" aria-labelledby="song-title">
@@ -41,7 +46,9 @@
         </dl>
 
         <div class="song-actions">
-            <a class="button primary-button" href="<?= $link->url('home.edit', ['id' => $song->id]) ?>">Upraviť skladbu</a>
+            <?php if ($canManage) { ?>
+                <a class="button primary-button" href="<?= $link->url('home.edit', ['id' => $song->id]) ?>">Upraviť skladbu</a>
+            <?php } ?>
             <a class="button" href="<?= $link->url('home.index') ?>">Späť na katalóg</a>
         </div>
     </div>

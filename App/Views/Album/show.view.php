@@ -3,6 +3,11 @@
 /** @var \App\Models\Album $album */
 /** @var \App\Models\Song[] $songs */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
+$identity = $user->getIdentity();
+$canManage = $identity instanceof \App\Models\User
+    && ($identity->getRole() === 'admin'
+        || ($album->user_id !== null && (int)$album->user_id === (int)$identity->id));
 ?>
 <section class="catalog" aria-labelledby="album-title">
     <div class="page-heading">
@@ -12,7 +17,9 @@
             <p class="artist-name"><?= e($album->artist) ?></p>
         </div>
         <div class="song-actions">
-            <a class="button primary-button" href="<?= $link->url('album.edit', ['id' => $album->id]) ?>">Upraviť album</a>
+            <?php if ($canManage) { ?>
+                <a class="button primary-button" href="<?= $link->url('album.edit', ['id' => $album->id]) ?>">Upraviť album</a>
+            <?php } ?>
             <a class="button" href="<?= $link->url('album.index') ?>">Späť na albumy</a>
         </div>
     </div>

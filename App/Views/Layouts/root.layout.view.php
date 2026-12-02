@@ -2,6 +2,9 @@
 
 /** @var string $contentHTML */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
+$identity = $user->getIdentity();
+$isAdmin = $identity instanceof \App\Models\User && $identity->getRole() === 'admin';
 ?>
 <!doctype html>
 <html lang="sk">
@@ -29,9 +32,18 @@
         <nav class="main-nav" aria-label="Hlavná navigácia">
             <a href="<?= $link->url('home.index') ?>">Katalóg</a>
             <a href="<?= $link->url('album.index') ?>">Albumy</a>
-            <a href="#">Playlisty</a>
-            <a href="#">Moja hudba</a>
-            <a href="#">Prihlásiť sa</a>
+            <?php if ($isAdmin) { ?>
+                <a href="<?= $link->url('admin.index') ?>">Administrácia</a>
+            <?php } ?>
+            <?php if ($user->isLoggedIn()) { ?>
+                <span><?= e($user->getName()) ?></span>
+                <form class="nav-logout" method="post" action="<?= $link->url('auth.logout') ?>">
+                    <button type="submit">Odhlásiť sa</button>
+                </form>
+            <?php } else { ?>
+                <a href="<?= $link->url('auth.login') ?>">Prihlásiť sa</a>
+                <a href="<?= $link->url('auth.register') ?>">Registrácia</a>
+            <?php } ?>
         </nav>
     </div>
 </header>
