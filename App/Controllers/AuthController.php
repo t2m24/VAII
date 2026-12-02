@@ -51,7 +51,9 @@ class AuthController extends BaseController
         if ($request->isPost()) {
             $username = $request->post('login') ?? $request->post('username');
             $password = $request->post('password');
-            if (is_string($username) && is_string($password)
+            if (
+                is_string($username)
+                && is_string($password)
                 && $this->app->getAuthenticator()->login($username, $password)
             ) {
                 return $this->redirect($this->url('home.index'));
@@ -77,7 +79,10 @@ class AuthController extends BaseController
             $username = is_string($username) ? trim($username) : '';
             $email = is_string($email) ? trim($email) : '';
 
-            if ($username === '' || $email === '' || !is_string($password)
+            if (
+                $username === ''
+                || $email === ''
+                || !is_string($password)
                 || !is_string($passwordConfirmation)
                 || !preg_match('/^[a-zA-Z0-9._-]{3,40}$/', $username)
             ) {
@@ -88,10 +93,12 @@ class AuthController extends BaseController
                 $message = 'Heslo musí mať aspoň 8 znakov.';
             } elseif ($password !== $passwordConfirmation) {
                 $message = 'Heslá sa nezhodujú.';
-            } elseif (User::getCount(
-                'username = ? OR email = ? OR username = ? OR email = ?',
-                [$username, $email, $email, $username]
-            ) > 0) {
+            } elseif (
+                User::getCount(
+                    'username = ? OR email = ? OR username = ? OR email = ?',
+                    [$username, $email, $email, $username]
+                ) > 0
+            ) {
                 $message = 'Prihlasovacie meno alebo e-mail sa už používa.';
             } else {
                 $user = new User();

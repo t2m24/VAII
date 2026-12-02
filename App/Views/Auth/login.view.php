@@ -10,7 +10,9 @@
             <h1 id="login-title">Prihlásenie</h1>
         </div>
     </div>
-    <?php if ($message !== null) { ?><p role="alert"><?= e($message) ?></p><?php } ?>
+    <?php if ($message !== null) { ?>
+        <p role="alert"><?= e($message) ?></p>
+    <?php } ?>
     <form class="song-form" method="post" action="<?= $link->url('auth.login') ?>">
         <div class="form-grid">
             <div class="form-field">
